@@ -54,4 +54,4 @@ Este projeto é open source e está disponível sob a [MIT License](LICENSE).
 
 ---
 
-Feito com ❤️ por [Matheus Moreira](https://github.com/MatheusMoreira08)
+Feito por [Matheus Moreira](https://github.com/MatheusMoreira08)
