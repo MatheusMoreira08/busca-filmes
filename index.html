@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Busca Filmes — Descubra e explore seus filmes favoritos</title>
+  <meta name="description" content="Pesquise filmes, séries e documentários. Veja detalhes, avaliações do IMDb, Rotten Tomatoes e Metacritic. Salve seus favoritos.">
+  <meta property="og:title" content="Busca Filmes — Descubra e explore seus filmes favoritos">
+  <meta property="og:description" content="Pesquise filmes, séries e documentários. Veja detalhes, avaliações e salve seus favoritos.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="app-wrapper" id="app">
+
+    <!-- ========== HEADER ========== -->
+    <header class="header" id="header">
+      <div class="container header__inner">
+        <div class="header__brand">
+          <span class="header__logo-icon" aria-hidden="true">🎬</span>
+          <h1 class="header__logo" id="logo-text">Busca Filmes</h1>
+        </div>
+
+        <div class="search-bar" id="search-bar">
+          <div class="search-bar__wrapper">
+            <span class="search-bar__icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="search-input"
+              class="search-bar__input"
+              placeholder="Buscar filmes, séries, documentários..."
+              autocomplete="off"
+              aria-label="Buscar filmes"
+            >
+            <button
+              type="button"
+              id="search-clear"
+              class="search-bar__clear"
+              aria-label="Limpar busca"
+            >✕</button>
+          </div>
+        </div>
+
+        <div class="header__actions">
+          <button
+            type="button"
+            id="lang-toggle"
+            class="btn btn--ghost lang-btn"
+            aria-label="Alternar idioma (PT/EN)"
+            title="Alternar idioma / Switch language"
+          >🌐 PT</button>
+
+          <button
+            type="button"
+            id="theme-toggle"
+            class="btn btn--icon btn--ghost"
+            aria-label="Alternar tema claro/escuro"
+            title="Alternar tema"
+          >🌙</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main>
+      <!-- Hero Section -->
+      <section class="hero" id="hero-section">
+        <div class="container">
+          <h2 class="hero__title" id="hero-title">Explore o mundo<br>do cinema</h2>
+          <p class="hero__subtitle" id="hero-subtitle">
+            Pesquise por qualquer filme, série ou documentário.
+            Veja avaliações, detalhes do elenco e salve seus favoritos.
+          </p>
+        </div>
+      </section>
+
+      <!-- Genre Category Bar -->
+      <section class="genre-section" id="genre-section">
+        <div class="container">
+          <div class="genre-bar" id="genre-bar" role="tablist" aria-label="Categorias de filmes">
+            <!-- Rendered dynamically by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Results Section -->
+      <section class="container" id="content-section">
+        <!-- Tabs -->
+        <div class="section-header" id="section-header">
+          <div class="section-header__tabs">
+            <button type="button" class="tab-btn active" id="tab-results" data-tab="results">
+              <span id="tab-results-text">Resultados</span>
+            </button>
+            <button type="button" class="tab-btn" id="tab-favorites" data-tab="favorites">
+              <span id="tab-favorites-text">Favoritos</span> <span class="tab-btn__badge" id="fav-count">0</span>
+            </button>
+          </div>
+          <span class="section-header__info" id="results-info"></span>
+        </div>
+
+        <!-- Movies Grid (Results) -->
+        <div id="results-panel">
+          <div class="movies-grid" id="movies-grid"></div>
+          <div id="pagination-container"></div>
+        </div>
+
+        <!-- Favorites Grid -->
+        <div id="favorites-panel" class="hidden">
+          <div class="movies-grid" id="favorites-grid"></div>
+        </div>
+
+        <!-- Empty / Error States -->
+        <div id="state-container"></div>
+      </section>
+    </main>
+
+    <!-- ========== MODAL ========== -->
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal" id="movie-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal__close" id="modal-close" aria-label="Fechar detalhes">✕</button>
+      <div class="modal__body" id="modal-body">
+        <!-- Dynamic content injected by JS -->
+      </div>
+    </div>
+
+    <!-- ========== TOAST CONTAINER ========== -->
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+      <div class="container">
+        <p class="footer__text" id="footer-text">Feito por Matheus Moreira</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
